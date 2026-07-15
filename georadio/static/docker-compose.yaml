@@ -5,7 +5,13 @@ services:
     ports:
       - "127.0.0.1:9109:80" # Bind to localhost and port 9109
     volumes:
-      - html_data:/usr/share/nginx/html
+      - web_data:/html
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      # - type: volume
+      #   source: web_data
+      #   target: /usr/share/nginx/html
+      #   volume:
+      #     subpath: html
     restart: always
 
   sftp:
@@ -14,10 +20,11 @@ services:
     ports:
       - "2222:22"
     volumes:
-      - html_data:/home/georadio/upload
-    environment:
-      SFTP_USERS: ${SFTP_USERS} # Read credentials from the .env file
+      - web_data:/home/georadio
+    # environment:
+    #   SFTP_USERS: ${SFTP_USERS} # Read credentials from the .env file
+    command: georadio:bkurcse4jxhvnt6f:::html
     restart: always
 
 volumes:
-  html_data:
+  web_data:
